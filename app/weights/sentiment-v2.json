@@ -1,0 +1,23 @@
+{
+  "version": "sentiment-v2.3.1",
+  "bias": 0.1,
+  "weights": {
+    "love": 2.0,
+    "great": 1.6,
+    "excellent": 2.2,
+    "amazing": 2.0,
+    "good": 1.0,
+    "happy": 1.4,
+    "fast": 0.8,
+    "recommend": 1.2,
+    "bad": -1.4,
+    "terrible": -2.2,
+    "awful": -2.0,
+    "worst": -2.4,
+    "hate": -2.0,
+    "slow": -1.0,
+    "broken": -1.8,
+    "refund": -1.2,
+    "not": -0.6
+  }
+}
