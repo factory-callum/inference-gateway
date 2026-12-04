@@ -1,18 +1,9 @@
-from contextlib import asynccontextmanager
-
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 from app.model import load_model
 
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    app.state.model = load_model()
-    yield
-
-
-app = FastAPI(title="inference-gateway", lifespan=lifespan)
+app = FastAPI(title="inference-gateway")
 
 
 class PredictRequest(BaseModel):
@@ -31,7 +22,7 @@ def healthz() -> dict[str, str]:
 
 
 @app.post("/v1/models/sentiment/predict")
-def predict(body: PredictRequest, request: Request) -> PredictResponse:
-    model = request.app.state.model
+def predict(body: PredictRequest) -> PredictResponse:
+    model = load_model()
     label, score = model.predict(body.text)
     return PredictResponse(label=label, score=score, model_version=model.version)
